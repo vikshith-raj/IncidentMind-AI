@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IncidentMind AI | Incident Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">IM</div>
+            <div>
+                <h2>IncidentMind AI</h2>
+                <small>Incident Intelligence</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav>
+            <a class="active" href="#">▦ Dashboard</a>
+            <a href="#analyzer">⌕ Incident Analyzer</a>
+            <a href="#history">◷ Incident History</a>
+            <a href="#feedback">✧ Engineer Feedback</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span>AI System Online</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Incident Intelligence Dashboard</h1>
+                <p>Investigate, understand and prevent production incidents.</p>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Investigations</span>
+                <h2 id="totalIncidents">0</h2>
+                <small>Analyses performed</small>
+            </div>
+            <div class="stat-card">
+                <span>Critical Incidents</span>
+                <h2 id="criticalIncidents">0</h2>
+                <small>High-priority investigations</small>
+            </div>
+            <div class="stat-card">
+                <span>Memory Retrieved</span>
+                <h2 id="memoryCount">0</h2>
+                <small>Historical memories</small>
+            </div>
+        </section>
+
+        <section class="panel" id="analyzer">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Incident Analyzer</h2>
+                    <p>Submit production logs for intelligent investigation.</p>
+                </div>
+                <span class="tag">GROQ + HINDSIGHT</span>
+            </div>
+
+            <label for="logs">Production Logs</label>
+            <textarea id="logs" placeholder="Paste your production error logs here..."></textarea>
+
+            <button id="analyzeBtn" onclick="analyzeIncident()">
+                Analyze Incident →
+            </button>
+
+            <p id="statusMessage" class="status-message"></p>
+        </section>
+
+        <section class="panel result-panel" id="results">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Investigation Results</h2>
+                    <p>Root cause analysis and recommended actions.</p>
+                </div>
+                <span id="severity" class="severity">Awaiting Analysis</span>
+            </div>
+
+            <div id="analysisResult" class="analysis-result">
+                Your incident investigation will appear here after analysis.
+            </div>
+        </section>
+
+        <section class="panel" id="history">
+            <div class="section-heading">
+                <div>
+                    <h2>Historical Incident Memory</h2>
+                    <p>Similar incidents retrieved from Hindsight.</p>
+                </div>
+            </div>
+            <div id="memoryResults">
+                No historical incidents retrieved yet.
+            </div>
+        </section>
+
+        <section class="panel" id="feedback">
+            <div class="section-heading">
+                <div>
+                    <h2>Engineer Feedback</h2>
+                    <p>Teach the system using real resolution outcomes.</p>
+                </div>
+            </div>
+
+            <label for="outcome">Resolution Outcome</label>
+            <select id="outcome">
+                <option value="successful">Successfully Resolved</option>
+                <option value="unsuccessful">Unsuccessful</option>
+            </select>
+
+            <label for="feedbackNotes">Resolution Notes</label>
+            <textarea id="feedbackNotes" placeholder="Describe how the incident was resolved..."></textarea>
+
+            <button id="feedbackBtn" onclick="submitFeedback()">
+                Save Engineer Feedback
+            </button>
+
+            <p id="feedbackStatus" class="status-message"></p>
+        </section>
+
+        <footer>
+            IncidentMind AI · AI-powered Production Incident Intelligence
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
